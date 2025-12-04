@@ -1,0 +1,13 @@
+# 删掉version: '3'（Docker Compose v2+无需此字段）
+services:
+  langbot:
+    # 核心改点：不用image拉取，改用build从本地源码构建
+    build: .  # 表示从当前目录的Dockerfile构建镜像
+    ports:
+      - "8081:5300"  # LangBot默认服务端口是3000，映射到宿主机8080
+    volumes:
+      - ./data:/app/data  # 挂载数据目录，保存配置/日志
+      - ./config:/app/config  # 挂载配置目录，方便修改配置
+    restart: always  # 容器异常退出时自动重启
+    environment:
+      - TZ=Asia/Shanghai  # 设置时区，避免日志时间错乱
